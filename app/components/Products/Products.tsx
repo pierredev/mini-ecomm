@@ -1,8 +1,8 @@
 import React from "react";
 import { Await, useLoaderData } from "react-router";
 import { getProducts } from "../../../api";
-import { CartContext } from "../AppLayout";
 import ProductCard, { type Product } from "./ProductCard";
+import useCart from "~/hooks/useCart";
 
 
 export function loader() {
@@ -12,7 +12,9 @@ export function loader() {
 
 export default function Products() {
   const { products } = useLoaderData<{ products: Promise<Product[]> }>();
-  const { addToCart } = React.useContext(CartContext);
+
+  // custom hook to manage cart state
+  const { addToCart } = useCart();
 
   function renderProducts(products: Product[]) {
     return products.map((product) => (

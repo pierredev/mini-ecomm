@@ -1,6 +1,6 @@
 import React from "react";
-import { CartContext } from "./AppLayout";
 import type { Product } from "./Products/ProductCard";
+import useCart from "~/hooks/useCart";
 
 // add quantity to the Product type for cart items
 export interface CartItem extends Product {
@@ -8,37 +8,11 @@ export interface CartItem extends Product {
 }
 
 export default function Cart() {
-    const { cartItems, removeFromCart, updateQuantity } = React.useContext(CartContext);
-    const [editQuantities, setEditQuantities] = React.useState<Record<number, string>>({});
-
-    function handleQuantityChange(productId: number, value: string) {
-        // Be sure to only allow numeric input
-        if (/^\d*$/.test(value)) {
-            setEditQuantities((prev) => ({ ...prev, [productId]: value }));
-        }
-    }
-
-    function handleQuantityUpdate(productId: number, value: string) {
-        const quantity = Number(value);
-
-        if (!value || !Number.isInteger(quantity) || quantity < 1) {
-            // If the input is empty or invalid, reset to the current quantity in the cart
-            setEditQuantities((prev) => (
-                { ...prev, [productId]: String(cartItems.find(item => item.id === productId)?.quantity ?? 1) })
-            );
-            return;
-        }
-        
-        // Update the quantity in the cart and clear the edit state (quantity) for that product
-        updateQuantity(productId, quantity);
-        setEditQuantities((prev) => {
-            const newQuantities = { ...prev };
-            delete newQuantities[productId];
-            return newQuantities;
-        });
-    }
+    const { handleQuantityUpdate, cartItems, removeFromCart } = useCart();
     
-    const totalPrice = cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
+    const totalPrice = React.useMemo(() => {
+        return cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
+    }, [cartItems]);
 
     function renderCartItems() {
         return (
@@ -51,7 +25,7 @@ export default function Cart() {
                 </div>
                 <ul>
                     {cartItems.map((item) => {
-                        const quantityValue = editQuantities[item.id] ?? String(item.quantity);
+                        const quantityValue = String(item.quantity);
 
                         return (
                             <li
@@ -80,25 +54,17 @@ export default function Cart() {
                                                 value={quantityValue}
                                                 onChange={(e) => {
                                                     const value = e.target.value;
-                                                    handleQuantityChange(item.id, value);
+                                                    handleQuantityUpdate(item.id, value);
                                                 }}
                                                 className="w-20 rounded-md border px-2 py-1 text-sm"
                                                 aria-label={`Quantité de ${item.title}`}
                                             />
                                         </label>
-                                        <button
-                                            onClick={() => handleQuantityUpdate(item.id, quantityValue)}
-                                            type="button"
-                                            className="rounded-md border bg-gray-900 text-white hover:bg-gray-700 px-3 py-1.5 text-xs font-medium transition-colors duration-150 sm:text-sm cursor-pointer"
-                                            aria-label={`Mettre à jour la quantité de ${item.title}`}
-                                        >
-                                            Mettre à jour
-                                        </button>
                                     </div>
                                     <button
                                         onClick={() => removeFromCart(item.id)}
                                         type="button"
-                                        className="rounded-md border bg-red-600 text-white hover:bg-red-500 px-3 py-1.5 text-xs font-medium transition-colors duration-150 sm:text-sm sm:self-end cursor-pointer"
+                                        className="rounded-md border bg-red-600 text-white hover:bg-red-500 px-3 py-1.5 text-xs font-medium transition-colors duration-150 self-start sm:text-sm sm:self-end cursor-pointer"
                                         aria-label={`Supprimer ${item.title} du panier`}
                                     >
                                         Supprimer
