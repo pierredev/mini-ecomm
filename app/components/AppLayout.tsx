@@ -1,8 +1,8 @@
+import React from "react";
 import { Outlet } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
-import React from "react";
-import type { Product } from "./Products/Products";
+import type { Product } from "./Products/ProductCard";
 import type { CartItem } from "./Cart";
 
 // Context to manage the shopping cart state

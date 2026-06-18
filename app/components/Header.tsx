@@ -1,6 +1,6 @@
-import { Link } from "react-router";
-import { CartContext } from "./AppLayout";
 import React from "react";
+import { Link, NavLink } from "react-router";
+import { CartContext } from "./AppLayout";
 
 export default function Header() {
     const { cartItems } = React.useContext(CartContext);
@@ -14,15 +14,22 @@ export default function Header() {
                     #E-commerce App
                 </Link>
                 <nav className="flex items-center space-x-4">
-                    <Link to="products" className="mr-4 hover:underline">
+                    <NavLink 
+                        to="products" 
+                        end
+                        className={({ isActive }) => isActive ? "mr-4 hover:underline text-orange-500" : "mr-4 hover:underline"}
+                    >
                         Produits
-                    </Link>
-                    <Link to="cart" className="relative hover:underline">
+                    </NavLink>
+                    <NavLink 
+                        to="cart" 
+                        className={({ isActive }) => isActive ? "relative hover:underline text-orange-500" : "relative hover:underline"}
+                    >
                         {totalQuantity > 0 && (
                             <span className="cart-badge">{totalQuantity}</span>
                         )}
                         Mon panier
-                    </Link>
+                    </NavLink>
                 </nav>
             </div>
         </header>

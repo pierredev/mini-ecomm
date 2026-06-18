@@ -1,4 +1,4 @@
-import type { Product } from "~/components/Products/Products";
+import type { Product } from "~/components/Products/ProductCard";
 
 function sleep(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(() => resolve(), ms))
