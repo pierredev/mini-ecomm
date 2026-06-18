@@ -20,7 +20,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, addToCart }: ProductCardProps) {
   return (
-    <div className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg">
+    <article className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg">
       <img
         src={product.image}
         alt={product.title}
@@ -58,6 +58,6 @@ export default function ProductCard({ product, addToCart }: ProductCardProps) {
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
