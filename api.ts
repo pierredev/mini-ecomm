@@ -1,17 +1,4 @@
-export interface Rating {
-  rate: number;
-  count: number;
-}
-
-export interface Product {
-  id: number;
-  title: string;
-  price: number;
-  description: string;
-  category: string;
-  image: string;
-  rating: Rating;
-}
+import type { Product } from "~/components/Products/Products";
 
 function sleep(ms: number): Promise<void> {
     return new Promise(resolve => setTimeout(() => resolve(), ms))

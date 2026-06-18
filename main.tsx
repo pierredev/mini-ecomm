@@ -8,6 +8,7 @@ import "./app/app.css";
 import NotFound from "~/components/NotFound";
 import Products, { loader as productsLoader } from "~/components/Products/Products";
 import Error from "~/components/Error";
+import Cart from "~/components/Cart";
 
 const router = createBrowserRouter(createRoutesFromElements(
   <Route path="/" element={<AppLayout />}>
@@ -16,6 +17,7 @@ const router = createBrowserRouter(createRoutesFromElements(
       element={<Products />} 
       errorElement={<Error />}
       loader={productsLoader} />
+    <Route path="cart" element={<Cart />} />
     <Route path="*" element={<NotFound />} />
   </Route>
 ));

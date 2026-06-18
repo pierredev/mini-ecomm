@@ -1,6 +1,22 @@
 import { Await, useLoaderData } from "react-router";
-import { getProducts, type Product } from "../../../api";
+import { getProducts } from "../../../api";
 import React from "react";
+import { CartContext } from "../AppLayout";
+
+export interface Rating {
+  rate: number;
+  count: number;
+}
+
+export interface Product {
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+  rating: Rating;
+}
 
 export function loader() {
     // Fetch products and return them as a promise
@@ -9,6 +25,7 @@ export function loader() {
 
 export default function Products() {
   const { products } = useLoaderData<{ products: Promise<Product[]> }>();
+  const { addToCart } = React.useContext(CartContext);
     
   function renderProducts(products: Product[]) {
     return (
@@ -24,15 +41,12 @@ export default function Products() {
                             <path fillRule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401Z" clipRule="evenodd" />
                         </svg>
                     ))}
-                    <span className="text-xs text-gray-500 ml-1">({product.rating.count})</span>
+                    <span className="text-xs text-gray-500 ml-1">({product.rating.count} avis)</span>
                 </div>
-                <p className="text-sm text-slate-600">{product.rating.count} avis</p>   
-                <div className="mt-auto flex items-center justify-between gap-2">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                     <p className="text-lg font-semibold text-gray-900">{product.price}€</p>
                     <button
-                        onClick={()=> {
-                            //TODO: Ajouter le produit au panier
-                        }}
+                        onClick={()=> addToCart(product)}
                         type="button"
                         className="rounded-md border bg-gray-900 text-white hover:bg-gray-700 px-3 py-1.5 text-xs font-medium transition-colors duration-150 sm:text-sm cursor-pointer"
                         aria-label={`Ajouter ${product.title} au panier`}

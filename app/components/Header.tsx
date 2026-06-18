@@ -8,10 +8,10 @@ export default function Header() {
                     #E-commerce App
                 </Link>
                 <nav>
-                    <Link to="/products" className="mr-4 hover:underline">
+                    <Link to="products" className="mr-4 hover:underline">
                         Produits
                     </Link>
-                    <Link to="/about" className="hover:underline">
+                    <Link to="cart" className="hover:underline">
                         Mon panier
                     </Link>
                 </nav>
