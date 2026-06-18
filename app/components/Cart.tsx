@@ -38,6 +38,10 @@ export default function Cart() {
         });
     }
     
+    function calculateTotalPrice() {
+        return cartItems.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2);
+    }
+
     function renderCartItems() {
         return (
             cartItems.length === 0 ? (
@@ -109,6 +113,9 @@ export default function Cart() {
                         );
                     })}
                 </ul>
+                <div className="flex justify-end mt-4">
+                    <span className="text-lg font-semibold">Total : {calculateTotalPrice()}€</span>
+                </div>
                 </>
             )
         );
