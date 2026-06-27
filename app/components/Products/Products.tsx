@@ -5,7 +5,7 @@ import ProductCard, { type Product } from "./ProductCard";
 import useCart from "~/hooks/useCart";
 
 
-export function loader() {
+export async function loader() {
     // Fetch products and return them as a promise
     return { products: getProducts() };
 }

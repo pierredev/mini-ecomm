@@ -6,9 +6,10 @@ import { AppLayout } from "./app/components/AppLayout";
 import Welcome from "./app/components/Welcome";
 import "./app/app.css";
 import NotFound from "~/components/NotFound";
-import Products, { loader as productsLoader } from "~/components/Products/Products";
 import Error from "~/components/Error";
 import Cart from "~/components/Cart";
+
+const Products = React.lazy(() => import("./app/components/Products/Products"));
 
 const router = createBrowserRouter(createRoutesFromElements(
   <Route path="/" element={<AppLayout />}>
@@ -16,7 +17,10 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path="products" 
       element={<Products />} 
       errorElement={<Error />}
-      loader={productsLoader} />
+      loader={async () => {
+          const { loader } = await import("~/components/Products/Products");
+          return loader();
+        }} />
     <Route path="cart" element={<Cart />} />
     <Route path="*" element={<NotFound />} />
   </Route>
@@ -24,6 +28,8 @@ const router = createBrowserRouter(createRoutesFromElements(
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <React.Suspense fallback={<div className="text-center">Chargement de la page...</div>}>
+      <RouterProvider router={router} />
+    </React.Suspense>
   </React.StrictMode>
 );
