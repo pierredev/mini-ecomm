@@ -18,14 +18,15 @@ export interface Product {
 
 interface ProductCardProps {
   product: Product;
+  search: String;
   addToCart: (product: Product) => void;
 }
 
-export default function ProductCard({ product, addToCart }: ProductCardProps) {
+export default function ProductCard({ product, search, addToCart }: ProductCardProps) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white transition-shadow duration-200 hover:shadow-lg">
       <div className="flex flex-1 flex-col">
-        <Link to={`/products/${product.id}`} className="flex flex-1 flex-col">
+        <Link to={`${product.id}`} className="flex flex-1 flex-col" state={{ search }}>
           <img
             src={product.image}
             alt={product.title}
