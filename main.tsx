@@ -10,6 +10,7 @@ import Error from "~/components/Error";
 import Cart from "~/components/Cart";
 
 const Products = React.lazy(() => import("./app/components/Products/Products"));
+const ProductDetail = React.lazy(() => import("./app/components/Products/ProductDetail"));
 
 const router = createBrowserRouter(createRoutesFromElements(
   <Route path="/" element={<AppLayout />}>
@@ -20,6 +21,13 @@ const router = createBrowserRouter(createRoutesFromElements(
       loader={async () => {
           const { loader } = await import("~/components/Products/Products");
           return loader();
+        }} />
+    <Route path="products/:productId"
+      element={<ProductDetail />}
+      errorElement={<Error />}
+      loader={async ({ params }) => {
+          const { loader } = await import("~/components/Products/ProductDetail");
+          return loader({ params });
         }} />
     <Route path="cart" element={<Cart />} />
     <Route path="*" element={<NotFound />} />
